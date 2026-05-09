@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Secret Gallery</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+font-family:Arial,sans-serif;
+
+background:
+linear-gradient(
+135deg,
+black,
+#1a001a,
+#330033
+);
+
+color:white;
+
+overflow-x:hidden;
+
+min-height:100vh;
+
+}
+
+
+/* TOPBAR */
+
+.topbar{
+
+position:sticky;
+
+top:0;
+
+z-index:1000;
+
+background:#111;
+
+padding:18px;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+box-shadow:
+0 0 15px rgba(255,105,180,0.3);
+
+}
+
+.logo{
+
+font-size:28px;
+
+font-weight:bold;
+
+color:hotpink;
+
+text-shadow:
+0 0 15px hotpink;
+
+}
+
+
+/* BUTTONS */
+
+.actions{
+
+display:flex;
+
+gap:10px;
+
+flex-wrap:wrap;
+
+}
+
+.actions a{
+
+text-decoration:none;
+
+}
+
+.actions button{
+
+padding:10px 18px;
+
+border:none;
+
+border-radius:12px;
+
+background:
+linear-gradient(
+45deg,
+hotpink,
+deeppink
+);
+
+color:white;
+
+font-size:15px;
+
+cursor:pointer;
+
+transition:0.3s;
+
+}
+
+.actions button:hover{
+
+transform:scale(1.05);
+
+box-shadow:
+0 0 15px hotpink;
+
+}
+
+
+/* SLIDESHOW */
+
+.slideshow{
+
+position:relative;
+
+width:100%;
+
+height:320px;
+
+overflow:hidden;
+
+margin-top:10px;
+
+background:black;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+.slide{
+
+position:absolute;
+
+width:100%;
+
+height:100%;
+
+opacity:0;
+
+transition:1s;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+.slide.active{
+
+opacity:1;
+
+}
+
+.slide img,
+.slide video{
+
+width:95%;
+
+height:95%;
+
+object-fit:cover;
+
+border-radius:20px;
+
+box-shadow:
+0 0 30px hotpink;
+
+}
+
+
+/* ARROWS */
+
+.arrow{
+
+position:absolute;
+
+top:50%;
+
+transform:translateY(-50%);
+
+font-size:50px;
+
+color:white;
+
+cursor:pointer;
+
+z-index:100;
+
+padding:10px;
+
+user-select:none;
+
+}
+
+.arrow:hover{
+
+color:hotpink;
+
+}
+
+.left{
+
+left:10px;
+
+}
+
+.right{
+
+right:10px;
+
+}
+
+
+/* GALLERY GRID */
+
+.gallery{
+
+padding:15px;
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fill,minmax(140px,1fr));
+
+gap:12px;
+
+}
+
+
+/* CARD */
+
+.card{
+
+position:relative;
+
+overflow:hidden;
+
+border-radius:18px;
+
+background:#111;
+
+box-shadow:
+0 0 10px rgba(255,105,180,0.3);
+
+transition:0.3s;
+
+}
+
+.card:hover{
+
+transform:scale(1.03);
+
+box-shadow:
+0 0 20px hotpink;
+
+}
+
+.card img,
+.card video{
+
+width:100%;
+
+height:180px;
+
+object-fit:cover;
+
+cursor:pointer;
+
+}
+
+
+/* INFO */
+
+.info{
+
+padding:10px;
+
+}
+
+.user{
+
+font-size:13px;
+
+color:hotpink;
+
+font-weight:bold;
+
+}
+
+.note{
+
+font-size:12px;
+
+margin-top:5px;
+
+color:#ddd;
+
+}
+
+.date{
+
+font-size:11px;
+
+margin-top:5px;
+
+color:gray;
+
+}
+
+
+/* ROTATE BUTTONS */
+
+.rotate-buttons{
+
+position:absolute;
+
+top:20px;
+
+left:20px;
+
+z-index:10000;
+
+display:flex;
+
+gap:10px;
+
+}
+
+.rotate-buttons button{
+
+padding:10px 15px;
+
+border:none;
+
+border-radius:10px;
+
+background:hotpink;
+
+color:white;
+
+font-size:15px;
+
+cursor:pointer;
+
+box-shadow:
+0 0 15px hotpink;
+
+}
+
+
+/* FULLSCREEN */
+
+.fullscreen{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:rgba(0,0,0,0.95);
+
+display:none;
+
+justify-content:center;
+
+align-items:center;
+
+z-index:9999;
+
+}
+
+.fullscreen img,
+.fullscreen video{
+
+max-width:95%;
+
+max-height:95%;
+
+border-radius:20px;
+
+object-fit:contain;
+
+transition:0.4s;
+
+}
+
+.close{
+
+position:absolute;
+
+top:20px;
+right:30px;
+
+font-size:40px;
+
+cursor:pointer;
+
+color:white;
+
+z-index:10000;
+
+}
+
+
+/* FULLSCREEN MOBILE ARROWS */
+
+.fullscreen-arrow{
+
+position:absolute;
+
+top:50%;
+
+transform:translateY(-50%);
+
+font-size:60px;
+
+color:white;
+
+cursor:pointer;
+
+z-index:10000;
+
+padding:20px;
+
+user-select:none;
+
+transition:0.3s;
+
+}
+
+.fullscreen-arrow:hover{
+
+color:hotpink;
+
+text-shadow:
+0 0 20px hotpink;
+
+}
+
+.left-full{
+
+left:15px;
+
+}
+
+.right-full{
+
+right:15px;
+
+}
+
+
+/* HEARTS */
+
+.heart{
+
+position:fixed;
+
+color:hotpink;
+
+font-size:20px;
+
+animation:float 8s linear infinite;
+
+opacity:0.4;
+
+pointer-events:none;
+
+}
+
+@keyframes float{
+
+0%{
+
+transform:
+translateY(100vh)
+scale(0);
+
+}
+
+100%{
+
+transform:
+translateY(-100vh)
+scale(1.5);
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- HEARTS -->
+
+<div class="heart"
+style="left:10%;animation-delay:0s;">
+❤️
+</div>
+
+<div class="heart"
+style="left:40%;animation-delay:2s;">
+❤️
+</div>
+
+<div class="heart"
+style="left:70%;animation-delay:4s;">
+❤️
+</div>
+
+
+<!-- TOPBAR -->
+
+<div class="topbar">
+
+<div class="logo">
+
+Secret Gallery ❤️
+
+</div>
+
+<div class="actions">
+
+<a href="/upload">
+
+<button>
+
+Upload
+
+</button>
+
+</a>
+
+<a href="/logout">
+
+<button>
+
+Logout
+
+</button>
+
+</a>
+
+</div>
+
+</div>
+
+
+<!-- MODERN SLIDESHOW -->
+
+<div class="slideshow"
+id="slideshow">
+
+<div class="arrow left"
+onclick="prevSlide()">
+
+❮
+
+</div>
+
+<div class="arrow right"
+onclick="nextSlide()">
+
+❯
+
+</div>
+
+</div>
+
+
+<!-- GALLERY GRID -->
+
+<div class="gallery"
+id="gallery">
+
+</div>
+
+
+<!-- FULLSCREEN -->
+
+<div class="fullscreen"
+id="fullscreen">
+
+<span class="close"
+onclick="closeFullscreen()">
+
+✖
+
+</span>
+
+<div id="fullscreenContent"></div>
+
+</div>
+
+
+<script>
+
+let mediaList = [];
+
+let currentSlide = 0;
+
+let currentRotation = 0;
+
+let fullscreenIndex = 0;
+
+
+// FETCH DATA
+
+fetch("/photos")
+
+.then(res=>res.json())
+
+.then(data=>{
+
+mediaList = data.reverse();
+
+loadSlideshow();
+
+loadGallery();
+
+});
+
+
+// LOAD SLIDESHOW
+
+function loadSlideshow(){
+
+const slideshow =
+
+document.getElementById(
+"slideshow"
+);
+
+
+mediaList.forEach((item,index)=>{
+
+const ext =
+
+item.file.split(".").pop().toLowerCase();
+
+
+const slide =
+
+document.createElement("div");
+
+slide.classList.add("slide");
+
+
+if(index===0){
+
+slide.classList.add("active");
+
+}
+
+
+if([
+"jpg",
+"jpeg",
+"png",
+"gif",
+"webp"
+].includes(ext)){
+
+slide.innerHTML = `
+
+<img src="/uploads/${item.file}">
+
+`;
+
+}
+
+else if([
+"mp4",
+"webm",
+"ogg"
+].includes(ext)){
+
+slide.innerHTML = `
+
+<video autoplay muted>
+
+<source
+src="/uploads/${item.file}">
+
+</video>
+
+`;
+
+}
+
+
+slideshow.appendChild(slide);
+
+});
+
+
+setInterval(()=>{
+
+nextSlide();
+
+},4000);
+
+}
+
+
+// NEXT SLIDESHOW
+
+function nextSlide(){
+
+const slides =
+
+document.querySelectorAll(".slide");
+
+
+if(slides.length===0) return;
+
+
+slides[currentSlide]
+.classList.remove("active");
+
+
+currentSlide =
+
+(currentSlide + 1)
+% slides.length;
+
+
+slides[currentSlide]
+.classList.add("active");
+
+}
+
+
+// PREVIOUS SLIDESHOW
+
+function prevSlide(){
+
+const slides =
+
+document.querySelectorAll(".slide");
+
+
+if(slides.length===0) return;
+
+
+slides[currentSlide]
+.classList.remove("active");
+
+
+currentSlide =
+
+(currentSlide - 1 + slides.length)
+% slides.length;
+
+
+slides[currentSlide]
+.classList.add("active");
+
+}
+
+
+// LOAD GALLERY
+
+function loadGallery(){
+
+const gallery =
+
+document.getElementById(
+"gallery"
+);
+
+
+mediaList.forEach(item=>{
+
+const ext =
+
+item.file.split(".").pop().toLowerCase();
+
+
+const card =
+
+document.createElement("div");
+
+card.classList.add("card");
+
+
+let media = "";
+
+
+if([
+"jpg",
+"jpeg",
+"png",
+"gif",
+"webp"
+].includes(ext)){
+
+media = `
+
+<img
+src="/uploads/${item.file}"
+onclick="openFullscreen(
+'img',
+'/uploads/${item.file}'
+)">
+
+`;
+
+}
+
+else if([
+"mp4",
+"webm",
+"ogg"
+].includes(ext)){
+
+media = `
+
+<video
+onclick="openFullscreen(
+'video',
+'/uploads/${item.file}'
+)">
+
+<source
+src="/uploads/${item.file}">
+
+</video>
+
+`;
+
+}
+
+
+card.innerHTML = `
+
+${media}
+
+<div class="info">
+
+<div class="user">
+
+❤️ ${item.user}
+
+</div>
+
+<div class="note">
+
+${item.note}
+
+</div>
+
+<div class="date">
+
+${item.date}
+
+</div>
+
+</div>
+
+`;
+
+gallery.appendChild(card);
+
+});
+
+}
+
+
+// OPEN FULLSCREEN
+
+function openFullscreen(type,src){
+
+fullscreenIndex = mediaList.findIndex(item =>
+
+"/uploads/" + item.file === src
+
+);
+
+showFullscreenMedia();
+
+}
+
+
+// SHOW FULLSCREEN MEDIA
+
+function showFullscreenMedia(){
+
+const item = mediaList[fullscreenIndex];
+
+const ext =
+
+item.file.split(".").pop().toLowerCase();
+
+
+document.getElementById(
+"fullscreen"
+).style.display = "flex";
+
+currentRotation = 0;
+
+
+if([
+"jpg",
+"jpeg",
+"png",
+"gif",
+"webp"
+].includes(ext)){
+
+document.getElementById(
+"fullscreenContent"
+).innerHTML = `
+
+<div class="rotate-buttons">
+
+<button onclick="rotateLeft()">
+
+⟲ Left
+
+</button>
+
+<button onclick="rotateRight()">
+
+⟳ Right
+
+</button>
+
+</div>
+
+<div class="fullscreen-arrow left-full"
+onclick="prevFullscreen()">
+
+❮
+
+</div>
+
+<div class="fullscreen-arrow right-full"
+onclick="nextFullscreen()">
+
+❯
+
+</div>
+
+<img
+id="fullscreenImage"
+src="/uploads/${item.file}">
+
+`;
+
+}
+
+else{
+
+document.getElementById(
+"fullscreenContent"
+).innerHTML = `
+
+<div class="fullscreen-arrow left-full"
+onclick="prevFullscreen()">
+
+❮
+
+</div>
+
+<div class="fullscreen-arrow right-full"
+onclick="nextFullscreen()">
+
+❯
+
+</div>
+
+<video controls autoplay>
+
+<source
+src="/uploads/${item.file}">
+
+</video>
+
+`;
+
+}
+
+}
+
+
+// CLOSE FULLSCREEN
+
+function closeFullscreen(){
+
+document.getElementById(
+"fullscreen"
+).style.display = "none";
+
+}
+
+
+// ROTATE LEFT
+
+function rotateLeft(){
+
+currentRotation -= 90;
+
+document.getElementById(
+"fullscreenImage"
+).style.transform =
+
+`rotate(${currentRotation}deg)`;
+
+}
+
+
+// ROTATE RIGHT
+
+function rotateRight(){
+
+currentRotation += 90;
+
+document.getElementById(
+"fullscreenImage"
+).style.transform =
+
+`rotate(${currentRotation}deg)`;
+
+}
+
+
+// NEXT FULLSCREEN
+
+function nextFullscreen(){
+
+fullscreenIndex =
+
+(fullscreenIndex + 1)
+% mediaList.length;
+
+showFullscreenMedia();
+
+}
+
+
+// PREVIOUS FULLSCREEN
+
+function prevFullscreen(){
+
+fullscreenIndex =
+
+(fullscreenIndex - 1 + mediaList.length)
+% mediaList.length;
+
+showFullscreenMedia();
+
+}
+
+
+// MOBILE SWIPE
+
+let touchStartX = 0;
+
+let touchEndX = 0;
+
+
+document.addEventListener(
+"touchstart",
+e=>{
+
+touchStartX =
+e.changedTouches[0].screenX;
+
+}
+);
+
+
+document.addEventListener(
+"touchend",
+e=>{
+
+touchEndX =
+e.changedTouches[0].screenX;
+
+handleSwipe();
+
+}
+);
+
+
+function handleSwipe(){
+
+if(touchEndX < touchStartX - 50){
+
+nextFullscreen();
+
+}
+
+if(touchEndX > touchStartX + 50){
+
+prevFullscreen();
+
+}
+
+}
+
+
+// RIGHT CLICK DISABLE
+
+document.addEventListener(
+
+"contextmenu",
+
+e=>e.preventDefault()
+
+);
+
+
+// DISABLE F12
+
+document.onkeydown = function(e){
+
+if(e.keyCode == 123){
+
+return false;
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Secret Gallery Login</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow:hidden;
+
+    font-family:Arial,sans-serif;
+
+    background:
+    linear-gradient(
+    135deg,
+    black,
+    #1a001a,
+    #330033
+    );
+}
+
+
+/* BACKGROUND ANIMATION */
+
+body::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:200%;
+
+    height:200%;
+
+    background:
+    radial-gradient(
+    hotpink 1px,
+    transparent 1px
+    );
+
+    background-size:50px 50px;
+
+    opacity:0.15;
+
+    animation:bgMove 20s linear infinite;
+}
+
+@keyframes bgMove{
+
+    0%{
+        transform:translate(0,0);
+    }
+
+    100%{
+        transform:translate(-200px,-200px);
+    }
+
+}
+
+
+/* LOGIN BOX */
+
+.login-box{
+
+    position:relative;
+
+    z-index:10;
+
+    width:360px;
+
+    padding:40px;
+
+    border-radius:25px;
+
+    background:rgba(255,255,255,0.05);
+
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,0.1);
+
+    box-shadow:
+    0 0 20px hotpink,
+    0 0 40px rgba(255,105,180,0.5);
+
+    text-align:center;
+
+    animation:fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(30px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+/* TITLE */
+
+h1{
+
+    color:white;
+
+    font-size:38px;
+
+    margin-bottom:10px;
+
+    text-shadow:0 0 15px hotpink;
+}
+
+p{
+
+    color:#ddd;
+
+    margin-bottom:30px;
+
+    font-size:15px;
+}
+
+
+/* INPUTS */
+
+.input-box{
+
+    margin-bottom:20px;
+}
+
+.input-box input{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:15px;
+
+    background:rgba(255,255,255,0.08);
+
+    color:white;
+
+    font-size:16px;
+
+    transition:0.4s;
+}
+
+.input-box input:focus{
+
+    box-shadow:
+    0 0 10px hotpink,
+    0 0 20px hotpink;
+}
+
+
+/* BUTTON */
+
+button{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:15px;
+
+    background:
+    linear-gradient(
+    45deg,
+    hotpink,
+    deeppink
+    );
+
+    color:white;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+    transition:0.4s;
+}
+
+button:hover{
+
+    transform:scale(1.05);
+
+    box-shadow:
+    0 0 20px hotpink,
+    0 0 40px hotpink;
+}
+
+
+/* FLOATING HEARTS */
+
+.heart{
+
+    position:absolute;
+
+    color:hotpink;
+
+    font-size:22px;
+
+    animation:float 8s linear infinite;
+
+    opacity:0.7;
+}
+
+@keyframes float{
+
+    0%{
+
+        transform:
+        translateY(100vh)
+        scale(0);
+
+    }
+
+    100%{
+
+        transform:
+        translateY(-100vh)
+        scale(1.5);
+
+    }
+
+}
+
+
+/* FOOTER */
+
+.footer{
+
+    margin-top:20px;
+
+    color:#aaa;
+
+    font-size:13px;
+}
+
+
+/* RESPONSIVE */
+
+@media(max-width:450px){
+
+    .login-box{
+
+        width:90%;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- FLOATING HEARTS -->
+
+<div class="heart"
+style="left:10%; animation-delay:0s;">
+❤️
+</div>
+
+<div class="heart"
+style="left:30%; animation-delay:2s;">
+❤️
+</div>
+
+<div class="heart"
+style="left:50%; animation-delay:4s;">
+❤️
+</div>
+
+<div class="heart"
+style="left:70%; animation-delay:1s;">
+❤️
+</div>
+
+<div class="heart"
+style="left:90%; animation-delay:3s;">
+❤️
+</div>
+
+
+<!-- LOGIN BOX -->
+
+<div class="login-box">
+
+<h1>Secret Gallery</h1>
+
+<p>
+Private Memories Only ❤️
+</p>
+
+
+<form action="/login"
+method="POST">
+
+
+<div class="input-box">
+
+<input
+type="email"
+name="email"
+placeholder="Enter Email"
+required>
+
+</div>
+
+
+<div class="input-box">
+
+<input
+type="password"
+name="password"
+placeholder="Secret Password"
+required>
+
+</div>
+
+
+<button type="submit">
+
+Unlock Gallery ❤️
+
+</button>
+
+</form>
+
+
+<div class="footer">
+
+Only Authorized Users 💖
+
+</div>
+
+</div>
+
+
+<!-- SECURITY -->
+
+<script>
+
+// DISABLE RIGHT CLICK
+
+document.addEventListener(
+
+"contextmenu",
+
+event => event.preventDefault()
+
+);
+
+
+// DISABLE F12
+
+document.onkeydown = function(e){
+
+    if(e.keyCode == 123){
+
+        return false;
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
